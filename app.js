@@ -572,7 +572,7 @@
 
   /* ---------- Lead Submission (FormSubmit → propsmartrealty@gmail.com) & Anti-Spam ---------- */
   const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/propsmartrealty@gmail.com';
-  const WHATSAPP_NUMBER = '912067641111'; /* Replace with your PropSmart Realty WhatsApp mobile number (with country code, no +) */
+  const WHATSAPP_NUMBER = '917744009295';
   const formLoadedAt = Date.now();
   const RATE_LIMIT_KEY = 'bloomfield_last_submit_ts';
   const RATE_LIMIT_MS = 60000;
