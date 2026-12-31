@@ -1,4 +1,50 @@
-User-agent: *
+# robots.txt — Amit Bloomfield, Ambegaon Budruk, Pune (https://amitbloomfield.in)
+# Google Search Essentials compliant — allows full HTML/CSS/JS/image rendering.
+
+# Explicitly welcome verified search engine crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /images/
 Allow: /
 
+User-agent: Googlebot-Mobile
+Allow: /
+Disallow: /api/
+
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /api/
+
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+User-agent: Slurp
+Allow: /
+Disallow: /api/
+
+# Default policy for all other crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /functions/
+Disallow: /.env
+Disallow: /.git
+
+# Canonical XML & Image Sitemap
 Sitemap: https://amitbloomfield.in/sitemap.xml

@@ -1,14 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://amitbloomfield.in/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/hero-bloomfield.jpg</image:loc>
+      <image:title>Amit Bloomfield Ambegaon Budruk Pune — Aerial Township View</image:title>
+      <image:caption>Singaporean-inspired residential towers and elevated podium at Amit Bloomfield, Ambegaon Budruk, Pune.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/pool-amenity.jpg</image:loc>
+      <image:title>Semi-Olympic Swimming Pool at Amit Bloomfield</image:title>
+      <image:caption>Semi-Olympic swimming pool with sunken jacuzzi on the 2 Lakh sq. ft. elevated podium.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/podium-garden.jpg</image:loc>
+      <image:title>Elevated Podium Garden at Amit Bloomfield</image:title>
+      <image:caption>Car-free landscaped podium gardens and walking trails at Amit Bloomfield, Ambegaon.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/living-interior.jpg</image:loc>
+      <image:title>3 BHK Living Room Interior — Amit Bloomfield</image:title>
+      <image:caption>Spacious cross-ventilated living room interior in Amit Bloomfield residences.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/villa-enclave.jpg</image:loc>
+      <image:title>Luxury Villas Enclave at Amit Bloomfield</image:title>
+      <image:caption>Exclusive low-density luxury villa enclave at Amit Bloomfield, Ambegaon Budruk, Pune.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/clubhouse-lounge.jpg</image:loc>
+      <image:title>Clubhouse Lounge at Amit Bloomfield</image:title>
+      <image:caption>Residents' clubhouse and community lounge overlooking the elevated podium.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/master-bedroom.jpg</image:loc>
+      <image:title>Master Bedroom Suite — Amit Bloomfield</image:title>
+      <image:caption>Contemporary master bedroom suite designed for natural light and hill views.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/wellness-gym.jpg</image:loc>
+      <image:title>Wellness Gymnasium at Amit Bloomfield</image:title>
+      <image:caption>Modern fitness centre and wellness gymnasium within the gated township.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://amitbloomfield.in/images/amit-primary-logo.png</image:loc>
+      <image:title>Amit Enterprises Housing Ltd. Official Logo</image:title>
+      <image:caption>Official logo of Amit Enterprises Housing Ltd., building Pune since 1983.</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://amitbloomfield.in/privacy.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <loc>https://amitbloomfield.in/privacy</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
