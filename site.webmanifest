@@ -1,0 +1,21 @@
+{
+  "name": "Amit Bloomfield, Ambegaon — Pune",
+  "short_name": "Bloomfield",
+  "description": "Singaporean-inspired 2 & 3 BHK residences and luxury villas by Amit Enterprises Housing Ltd. in Ambegaon Budruk, Pune.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#13201B",
+  "icons": [
+    {
+      "src": "./images/favicon-150.png",
+      "sizes": "150x150",
+      "type": "image/png"
+    },
+    {
+      "src": "./images/amit-primary-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
