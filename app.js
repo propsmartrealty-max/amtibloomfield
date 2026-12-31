@@ -570,8 +570,8 @@
 
   renderConnectivity('transit');
 
-  /* ---------- Lead Submission (FormSubmit → propsmartrealty@gmail.com) & Anti-Spam ---------- */
-  const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/propsmartrealty@gmail.com';
+  /* ---------- Lead Submission (Cloudflare Email Sending → propsmartrealty@gmail.com) & Anti-Spam ---------- */
+  const LEAD_ENDPOINT = '/api/enquiry';
   const WHATSAPP_NUMBER = '917744009295';
   const formLoadedAt = Date.now();
   const RATE_LIMIT_KEY = 'bloomfield_last_submit_ts';
@@ -641,18 +641,14 @@
       feedbackEl.textContent = '';
 
       const payload = {
-        _subject: `New Lead: Amit Bloomfield — ${unit} (${name})`,
-        _template: 'table',
-        _captcha: 'false',
-        Source: sourceLabel,
-        Name: name,
-        Phone: phone,
-        Email: email || 'Not provided',
-        Configuration: unit,
-        'Preferred Visit Date': visitDate || 'Not specified',
-        Notes: notes || 'None',
-        Project: 'Amit Bloomfield, Ambegaon Budruk, Pune (MahaRERA P52100005644)',
-        Submitted: new Date().toISOString(),
+        source: sourceLabel,
+        name,
+        phone,
+        email,
+        unit,
+        visitDate,
+        notes,
+        companyWebsite: String(fd.get('companyWebsite') || ''),
       };
 
       let sentRemotely = false;
@@ -662,7 +658,8 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload),
         });
-        sentRemotely = res.ok;
+        const data = await res.json().catch(() => null);
+        sentRemotely = res.ok && Boolean(data?.ok);
       } catch {
         sentRemotely = false;
       }
@@ -670,7 +667,7 @@
       /* Always record locally as backup */
       try {
         const existing = JSON.parse(localStorage.getItem('bloomfield_inquiries') || '[]');
-        existing.push({ name, phone, email, visitDate, unit, notes, source: sourceLabel, sentRemotely, submittedAt: payload.Submitted });
+        existing.push({ name, phone, email, visitDate, unit, notes, source: sourceLabel, sentRemotely, submittedAt: new Date().toISOString() });
         localStorage.setItem('bloomfield_inquiries', JSON.stringify(existing));
         localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
       } catch {
