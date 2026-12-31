@@ -2391,3 +2391,86 @@ h1, h2, h3, h4 {
 .notfound-cta {
   margin-top: 2rem;
 }
+
+/* ---------- Floating WhatsApp Enquiry Button ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: #1ea855;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 34px rgba(19, 32, 27, 0.28);
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.whatsapp-float:hover {
+  background: #178d46;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(19, 32, 27, 0.34);
+}
+
+@media (max-width: 640px) {
+  .whatsapp-float {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.85rem;
+  }
+  .whatsapp-label {
+    display: none;
+  }
+}
+
+/* ---------- Welcome Enquiry Modal ---------- */
+.welcome-dialog {
+  width: min(92vw, 33rem);
+  max-height: 90vh;
+  margin: auto;
+  border-radius: 8px;
+  background: var(--alabaster);
+  color: var(--ink);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+
+.welcome-inner {
+  padding: 1.75rem 2rem;
+}
+
+.welcome-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.welcome-lead {
+  margin: 1.15rem 0 1.4rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.welcome-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.btn-whatsapp {
+  background: #1ea855;
+  color: #ffffff;
+  border-color: #1ea855;
+}
+
+.btn-whatsapp:hover {
+  background: #178d46;
+  border-color: #178d46;
+}

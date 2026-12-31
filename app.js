@@ -570,11 +570,9 @@
 
   renderConnectivity('transit');
 
-  /* ---------- Native HTML5 Form Validation, Anti-Spam & XSS-Safe Rendering ---------- */
-  const form = document.getElementById('viewing-form');
-  const feedback = document.getElementById('form-feedback');
-  const successBox = document.getElementById('form-success');
-  const successMsg = document.getElementById('form-success-msg');
+  /* ---------- Lead Submission (FormSubmit → propsmartrealty@gmail.com) & Anti-Spam ---------- */
+  const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/propsmartrealty@gmail.com';
+  const WHATSAPP_NUMBER = '912067641111'; /* Replace with your PropSmart Realty WhatsApp mobile number (with country code, no +) */
   const formLoadedAt = Date.now();
   const RATE_LIMIT_KEY = 'bloomfield_last_submit_ts';
   const RATE_LIMIT_MS = 60000;
@@ -584,77 +582,170 @@
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])
     );
 
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
+  const buildWhatsappUrl = (unit = 'Amit Bloomfield') => {
+    const msg = `Hi, I am interested in ${unit} at Amit Bloomfield, Ambegaon Budruk, Pune. Please share the brochure, floor plans, and latest pricing.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
 
-    /* 1. Honeypot trap — silently drop automated spam submissions */
-    if (String(fd.get('companyWebsite') || '').trim() !== '') {
-      feedback.textContent = 'Submission rejected by spam protection.';
-      return;
-    }
+  const wireLeadForm = ({ formEl, feedbackEl, successEl, successMsgEl, sourceLabel }) => {
+    if (!formEl) return;
 
-    /* 2. Minimum human interaction time gate (blocks instant < 2s bots) */
-    if (Date.now() - formLoadedAt < 2000) {
-      feedback.textContent = 'Please take a moment to review your details before submitting.';
-      return;
-    }
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(formEl);
 
-    /* 3. Rate limiting (1 submission per 60s per browser) */
-    try {
-      const lastTs = Number(localStorage.getItem(RATE_LIMIT_KEY) || '0');
-      if (lastTs && Date.now() - lastTs < RATE_LIMIT_MS) {
-        const waitSec = Math.ceil((RATE_LIMIT_MS - (Date.now() - lastTs)) / 1000);
-        feedback.textContent = `Please wait ${waitSec}s before submitting another request.`;
+      /* 1. Honeypot trap — block automated bots */
+      if (String(fd.get('companyWebsite') || '').trim() !== '') {
+        feedbackEl.textContent = 'Submission rejected by spam protection.';
         return;
       }
-    } catch {
-      /* ignore storage errors in restricted contexts */
-    }
 
-    /* 4. Native HTML5 constraint validation */
-    if (!form.checkValidity()) {
-      feedback.textContent = 'Please enter your full name and a valid 10-digit mobile number.';
-      form.reportValidity();
-      return;
-    }
+      /* 2. Minimum human interaction time gate */
+      if (Date.now() - formLoadedAt < 1800) {
+        feedbackEl.textContent = 'Please take a moment to review your details before submitting.';
+        return;
+      }
 
-    const name = String(fd.get('fullName') || '').trim().slice(0, 120);
-    const phone = String(fd.get('phone') || '').trim().slice(0, 20);
-    const email = String(fd.get('email') || '').trim().slice(0, 120);
-    const unit = String(fd.get('unit') || '3 BHK Residences').trim().slice(0, 40);
-    const notes = String(fd.get('notes') || '').trim().slice(0, 400);
+      /* 3. Rate limiting (1 submission per 60s per browser) */
+      try {
+        const lastTs = Number(localStorage.getItem(RATE_LIMIT_KEY) || '0');
+        if (lastTs && Date.now() - lastTs < RATE_LIMIT_MS) {
+          const waitSec = Math.ceil((RATE_LIMIT_MS - (Date.now() - lastTs)) / 1000);
+          feedbackEl.textContent = `Please wait ${waitSec}s before submitting another request.`;
+          return;
+        }
+      } catch {
+        /* ignore restricted storage */
+      }
 
-    const payload = {
-      name,
-      phone,
-      email,
-      visitDate: String(fd.get('visitDate') || ''),
-      unit,
-      notes,
-      submittedAt: new Date().toISOString(),
-    };
+      /* 4. Native HTML5 constraint validation */
+      if (!formEl.checkValidity()) {
+        feedbackEl.textContent = 'Please enter your full name and a valid 10-digit mobile number.';
+        formEl.reportValidity();
+        return;
+      }
 
-    try {
-      const existing = JSON.parse(localStorage.getItem('bloomfield_inquiries') || '[]');
-      existing.push(payload);
-      localStorage.setItem('bloomfield_inquiries', JSON.stringify(existing));
-      localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
-    } catch {
-      /* ignore storage errors in restricted contexts */
-    }
+      const name = String(fd.get('fullName') || '').trim().slice(0, 120);
+      const phone = String(fd.get('phone') || '').trim().slice(0, 20);
+      const email = String(fd.get('email') || '').trim().slice(0, 120);
+      const visitDate = String(fd.get('visitDate') || '');
+      const unit = String(fd.get('unit') || '3 BHK Residences').trim().slice(0, 40);
+      const notes = String(fd.get('notes') || '').trim().slice(0, 400);
 
-    feedback.textContent = '';
-    form.hidden = true;
-    successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Our advisor for <strong>${escapeHtml(unit)}</strong> will reach out at <strong>${escapeHtml(phone)}</strong> to confirm your private walkthrough at Amit Bloomfield, Ambegaon Budruk.`;
-    successBox.hidden = false;
+      const submitBtn = formEl.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn?.innerHTML;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Enquiry…';
+      }
+      feedbackEl.textContent = '';
+
+      const payload = {
+        _subject: `New Lead: Amit Bloomfield — ${unit} (${name})`,
+        _template: 'table',
+        _captcha: 'false',
+        Source: sourceLabel,
+        Name: name,
+        Phone: phone,
+        Email: email || 'Not provided',
+        Configuration: unit,
+        'Preferred Visit Date': visitDate || 'Not specified',
+        Notes: notes || 'None',
+        Project: 'Amit Bloomfield, Ambegaon Budruk, Pune (MahaRERA P52100005644)',
+        Submitted: new Date().toISOString(),
+      };
+
+      let sentRemotely = false;
+      try {
+        const res = await fetch(LEAD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        sentRemotely = res.ok;
+      } catch {
+        sentRemotely = false;
+      }
+
+      /* Always record locally as backup */
+      try {
+        const existing = JSON.parse(localStorage.getItem('bloomfield_inquiries') || '[]');
+        existing.push({ name, phone, email, visitDate, unit, notes, source: sourceLabel, sentRemotely, submittedAt: payload.Submitted });
+        localStorage.setItem('bloomfield_inquiries', JSON.stringify(existing));
+        localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
+      } catch {
+        /* ignore restricted storage */
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+
+      formEl.hidden = true;
+      const deliveryNote = sentRemotely
+        ? 'Your details have been sent to <strong>propsmartrealty@gmail.com</strong>.'
+        : 'Your request is saved locally. For immediate response, please <a href="mailto:propsmartrealty@gmail.com">email propsmartrealty@gmail.com</a> or use WhatsApp.';
+      successMsgEl.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Our advisor for <strong>${escapeHtml(unit)}</strong> will reach out at <strong>${escapeHtml(phone)}</strong>.<br /><small>${deliveryNote}</small>`;
+      successEl.hidden = false;
+    });
+  };
+
+  /* Wire Main Private Viewing Form */
+  const mainForm = document.getElementById('viewing-form');
+  const mainSuccess = document.getElementById('form-success');
+  wireLeadForm({
+    formEl: mainForm,
+    feedbackEl: document.getElementById('form-feedback'),
+    successEl: mainSuccess,
+    successMsgEl: document.getElementById('form-success-msg'),
+    sourceLabel: 'Main Private Viewing Form',
   });
 
   document.getElementById('reset-form-btn')?.addEventListener('click', () => {
-    form?.reset();
-    successBox.hidden = true;
-    form.hidden = false;
+    mainForm?.reset();
+    mainSuccess.hidden = true;
+    mainForm.hidden = false;
   });
+
+  /* Wire Welcome Enquiry Modal Form */
+  const welcomeDialog = document.getElementById('welcome-enquiry-dialog');
+  wireLeadForm({
+    formEl: document.getElementById('modal-viewing-form'),
+    feedbackEl: document.getElementById('modal-form-feedback'),
+    successEl: document.getElementById('modal-form-success'),
+    successMsgEl: document.getElementById('modal-form-success-msg'),
+    sourceLabel: 'On-Load Enquiry Modal',
+  });
+
+  /* Close & backdrop click for welcome dialog */
+  welcomeDialog?.addEventListener('click', (e) => {
+    if (e.target === welcomeDialog) welcomeDialog.close();
+  });
+
+  /* Sync WhatsApp URL in modal whenever user picks a unit */
+  document.querySelectorAll('#modal-viewing-form input[name="unit"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const waLink = document.getElementById('modal-whatsapp-link');
+      if (waLink) waLink.href = buildWhatsappUrl(radio.value);
+    });
+  });
+
+  /* Auto-open welcome enquiry modal once per session on website load */
+  const WELCOME_KEY = 'bloomfield_welcome_shown';
+  try {
+    if (!sessionStorage.getItem(WELCOME_KEY) && welcomeDialog) {
+      setTimeout(() => {
+        const anyOpen = specsDialog?.open || lightbox?.open;
+        if (!anyOpen && !welcomeDialog.open) {
+          welcomeDialog.showModal();
+          sessionStorage.setItem(WELCOME_KEY, '1');
+        }
+      }, 1200);
+    }
+  } catch {
+    /* ignore restricted sessionStorage */
+  }
 
   /* ---------- IntersectionObserver Scroll Reveals & Nav Spy ---------- */
   const revealObserver = new IntersectionObserver(
