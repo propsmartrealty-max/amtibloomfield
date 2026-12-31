@@ -43,6 +43,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /functions/
+Disallow: /cdn-cgi/
 Disallow: /.env
 Disallow: /.git
 

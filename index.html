@@ -29,6 +29,8 @@
   <link rel="manifest" href="./site.webmanifest" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Amit Bloomfield" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://amitbloomfield.in/" />
   <meta property="og:title" content="Amit Bloomfield, Ambegaon Budruk — Pune" />
   <meta
@@ -36,6 +38,16 @@
     content="Singaporean-inspired 2 &amp; 3 BHK residences and luxury villas around a 2 Lakh sq. ft. elevated podium and semi-Olympic pool."
   />
   <meta property="og:image" content="https://amitbloomfield.in/images/hero-bloomfield.jpg" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:image:alt" content="Amit Bloomfield Ambegaon Budruk Pune — Aerial Township View" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Amit Bloomfield, Ambegaon Budruk — Pune" />
+  <meta
+    name="twitter:description"
+    content="Singaporean-inspired 2 &amp; 3 BHK residences and luxury villas around a 2 Lakh sq. ft. elevated podium and semi-Olympic pool."
+  />
+  <meta name="twitter:image" content="https://amitbloomfield.in/images/hero-bloomfield.jpg" />
 
   <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,11 +60,47 @@
   <!-- Pure CSS3 Stylesheet -->
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Schema.org Structured Data Graph (Google Search Essentials Compliant) -->
+  <!-- Schema.org Structured Data Graph (Google Search Essentials & Rich Results Compliant) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://amitbloomfield.in/#website",
+          "url": "https://amitbloomfield.in/",
+          "name": "Amit Bloomfield, Ambegaon Budruk — Pune",
+          "inLanguage": "en-IN",
+          "publisher": { "@id": "https://amitbloomfield.in/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://amitbloomfield.in/#webpage",
+          "url": "https://amitbloomfield.in/",
+          "name": "Amit Bloomfield, Ambegaon Budruk, Pune — 2 & 3 BHK Flats & Luxury Villas",
+          "isPartOf": { "@id": "https://amitbloomfield.in/#website" },
+          "about": { "@id": "https://amitbloomfield.in/#residence" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://amitbloomfield.in/images/hero-bloomfield.jpg",
+            "width": 1344,
+            "height": 756
+          },
+          "inLanguage": "en-IN",
+          "dateModified": "2027-01-01"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://amitbloomfield.in/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Amit Bloomfield, Ambegaon Budruk",
+              "item": "https://amitbloomfield.in/"
+            }
+          ]
+        },
         {
           "@type": "Organization",
           "@id": "https://amitbloomfield.in/#organization",
@@ -60,7 +108,21 @@
           "alternateName": "Amit Enterprises Pune",
           "foundingDate": "1983",
           "url": "https://amitbloomfield.in/",
-          "logo": "https://amitbloomfield.in/images/amit-primary-logo.png"
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://amitbloomfield.in/images/amit-primary-logo.png",
+            "width": 392,
+            "height": 414
+          },
+          "telephone": "+91-77440-09295",
+          "email": "propsmartrealty@gmail.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-77440-09295",
+            "contactType": "sales",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi", "Marathi"]
+          }
         },
         {
           "@type": "ResidentialComplex",
@@ -69,7 +131,14 @@
           "alternateName": ["Amit's Bloomfield", "Bloomfield by Amit Enterprises", "Bloomfield Ambegaon"],
           "description": "Gated residential township in Ambegaon Budruk, Pune by Amit Enterprises Housing Ltd. featuring 2 BHK and 3 BHK apartments and luxury villas around a 2 lakh sq. ft. elevated podium, semi-Olympic swimming pool, clubhouse, gymnasium, squash court, and landscaped gardens.",
           "identifier": "MahaRERA P52100005644",
-          "developer": { "@id": "https://amitbloomfield.in/#organization" },
+          "telephone": "+91-77440-09295",
+          "image": [
+            "https://amitbloomfield.in/images/hero-bloomfield.jpg",
+            "https://amitbloomfield.in/images/pool-amenity.jpg",
+            "https://amitbloomfield.in/images/podium-garden.jpg",
+            "https://amitbloomfield.in/images/living-interior.jpg",
+            "https://amitbloomfield.in/images/villa-enclave.jpg"
+          ],
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Off Mumbai-Bengaluru Highway (NH 48), Near BAPS Swaminarayan Temple, Ambegaon Budruk",
@@ -254,7 +323,10 @@
         <img
           src="./images/hero-bloomfield.jpg"
           alt="Amit Bloomfield Ambegaon twilight architectural elevation with lush vertical sky-gardens and reflecting pool"
+          width="1344"
+          height="756"
           loading="eager"
+          fetchpriority="high"
           decoding="async"
         />
         <div class="hero-vignette"></div>
@@ -366,6 +438,8 @@
               <img
                 src="./images/podium-garden.jpg"
                 alt="Sprawling Singaporean-inspired landscaped podium garden with stone walkways and water features at Amit Bloomfield"
+                width="1344"
+                height="756"
                 loading="lazy"
                 decoding="async"
               />
@@ -376,6 +450,8 @@
               <img
                 src="./images/living-interior.jpg"
                 alt="Sunlit 3 BHK living room interior opening onto a deep planted balcony overlooking green hills"
+                width="1344"
+                height="756"
                 loading="lazy"
                 decoding="async"
               />
@@ -469,6 +545,8 @@
                 id="res-image"
                 src="./images/living-interior.jpg"
                 alt="3 BHK Residences living room interior at Amit Bloomfield"
+                width="1344"
+                height="756"
                 loading="lazy"
                 decoding="async"
               />
@@ -578,6 +656,8 @@
               id="amenity-image"
               src="./images/pool-amenity.jpg"
               alt="Semi-Olympic size swimming pool and jacuzzi deck at Amit Bloomfield"
+              width="1344"
+              height="756"
               loading="lazy"
               decoding="async"
             />
@@ -783,6 +863,8 @@
               <img
                 src="./images/amit-primary-logo.png"
                 alt="Amit Enterprises Housing Ltd. — Since 1983"
+                width="392"
+                height="414"
                 loading="lazy"
                 decoding="async"
               />
@@ -1088,6 +1170,8 @@
             <img
               src="./images/amit-logo-full.svg"
               alt="Amit Enterprises Housing Ltd. official logo"
+              width="48"
+              height="48"
               loading="lazy"
               decoding="async"
             />
