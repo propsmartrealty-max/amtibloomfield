@@ -1,7 +1,8 @@
 /**
  * Cloudflare Pages Function — POST /api/enquiry
  * Sends Amit Bloomfield lead enquiries directly to propsmartrealty@gmail.com
- * using the native Cloudflare Email Service `send_email` binding (env.EMAIL).
+ * using the Cloudflare Email Sending REST API with a least-privilege
+ * scoped API token (env.CF_API_TOKEN) and account ID (env.CF_ACCOUNT_ID).
  */
 
 const FROM_EMAIL = 'enquiries@amitbloomfield.in';
@@ -56,8 +57,8 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: 'Please provide a valid email address.' }, 400);
   }
 
-  if (!env.EMAIL) {
-    return json({ ok: false, error: 'Email binding (env.EMAIL) is not configured.' }, 500);
+  if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) {
+    return json({ ok: false, error: 'Email service credentials are not configured.' }, 500);
   }
 
   const submittedAt = new Date().toISOString();
@@ -96,20 +97,37 @@ export async function onRequestPost(context) {
   `.trim();
 
   const message = {
-    to: TO_EMAIL,
-    from: { email: FROM_EMAIL, name: FROM_NAME },
+    to: [TO_EMAIL],
+    from: { address: FROM_EMAIL, name: FROM_NAME },
     subject,
     text: textBody,
     html: htmlBody,
   };
 
   if (email) {
-    message.replyTo = { email, name };
+    message.reply_to = email;
   }
 
   try {
-    const result = await env.EMAIL.send(message);
-    return json({ ok: true, messageId: result?.messageId ?? null });
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.CF_API_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(message),
+      }
+    );
+
+    const payload = await response.json().catch(() => null);
+    if (!response.ok || !payload?.success) {
+      const apiError = payload?.errors?.[0]?.message || 'Unable to send email right now.';
+      return json({ ok: false, error: apiError }, 502);
+    }
+
+    return json({ ok: true, messageId: payload?.result?.message_id ?? null });
   } catch (err) {
     return json(
       { ok: false, error: err?.message || 'Unable to send email right now.' },

@@ -2474,3 +2474,56 @@ h1, h2, h3, h4 {
   background: #178d46;
   border-color: #178d46;
 }
+
+/* ---------- Legal / Privacy Policy Page ---------- */
+.legal-main {
+  padding: 7.5rem 0 4.5rem;
+}
+
+.legal-container {
+  max-width: 48rem;
+}
+
+.legal-updated {
+  margin: 0.75rem 0 2.25rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.legal-article {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2rem;
+  box-shadow: 0 14px 40px rgba(19, 32, 27, 0.05);
+}
+
+@media (min-width: 640px) {
+  .legal-article {
+    padding: 2.75rem 3rem;
+  }
+}
+
+.legal-article h2 {
+  margin: 2rem 0 0.65rem;
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+.legal-article h2:first-child {
+  margin-top: 0;
+}
+
+.legal-article p {
+  margin: 0 0 1rem;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--ink-muted);
+}
+
+.legal-article a {
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-underline-offset: 3px;
+  color: var(--ink);
+}
