@@ -570,28 +570,68 @@
 
   renderConnectivity('transit');
 
-  /* ---------- Native HTML5 Form Validation & localStorage ---------- */
+  /* ---------- Native HTML5 Form Validation, Anti-Spam & XSS-Safe Rendering ---------- */
   const form = document.getElementById('viewing-form');
   const feedback = document.getElementById('form-feedback');
   const successBox = document.getElementById('form-success');
   const successMsg = document.getElementById('form-success-msg');
+  const formLoadedAt = Date.now();
+  const RATE_LIMIT_KEY = 'bloomfield_last_submit_ts';
+  const RATE_LIMIT_MS = 60000;
+
+  const escapeHtml = (value) =>
+    String(value).replace(/[&<>"']/g, (ch) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])
+    );
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const fd = new FormData(form);
+
+    /* 1. Honeypot trap — silently drop automated spam submissions */
+    if (String(fd.get('companyWebsite') || '').trim() !== '') {
+      feedback.textContent = 'Submission rejected by spam protection.';
+      return;
+    }
+
+    /* 2. Minimum human interaction time gate (blocks instant < 2s bots) */
+    if (Date.now() - formLoadedAt < 2000) {
+      feedback.textContent = 'Please take a moment to review your details before submitting.';
+      return;
+    }
+
+    /* 3. Rate limiting (1 submission per 60s per browser) */
+    try {
+      const lastTs = Number(localStorage.getItem(RATE_LIMIT_KEY) || '0');
+      if (lastTs && Date.now() - lastTs < RATE_LIMIT_MS) {
+        const waitSec = Math.ceil((RATE_LIMIT_MS - (Date.now() - lastTs)) / 1000);
+        feedback.textContent = `Please wait ${waitSec}s before submitting another request.`;
+        return;
+      }
+    } catch {
+      /* ignore storage errors in restricted contexts */
+    }
+
+    /* 4. Native HTML5 constraint validation */
     if (!form.checkValidity()) {
       feedback.textContent = 'Please enter your full name and a valid 10-digit mobile number.';
       form.reportValidity();
       return;
     }
 
-    const fd = new FormData(form);
+    const name = String(fd.get('fullName') || '').trim().slice(0, 120);
+    const phone = String(fd.get('phone') || '').trim().slice(0, 20);
+    const email = String(fd.get('email') || '').trim().slice(0, 120);
+    const unit = String(fd.get('unit') || '3 BHK Residences').trim().slice(0, 40);
+    const notes = String(fd.get('notes') || '').trim().slice(0, 400);
+
     const payload = {
-      name: String(fd.get('fullName') || '').trim(),
-      phone: String(fd.get('phone') || '').trim(),
-      email: String(fd.get('email') || '').trim(),
+      name,
+      phone,
+      email,
       visitDate: String(fd.get('visitDate') || ''),
-      unit: String(fd.get('unit') || '3 BHK Residences'),
-      notes: String(fd.get('notes') || '').trim(),
+      unit,
+      notes,
       submittedAt: new Date().toISOString(),
     };
 
@@ -599,13 +639,14 @@
       const existing = JSON.parse(localStorage.getItem('bloomfield_inquiries') || '[]');
       existing.push(payload);
       localStorage.setItem('bloomfield_inquiries', JSON.stringify(existing));
+      localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
     } catch {
       /* ignore storage errors in restricted contexts */
     }
 
     feedback.textContent = '';
     form.hidden = true;
-    successMsg.innerHTML = `Thank you, <strong>${payload.name}</strong>. Our advisor for <strong>${payload.unit}</strong> will reach out at <strong>${payload.phone}</strong> to confirm your private walkthrough at Amit Bloomfield, Ambegaon.`;
+    successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Our advisor for <strong>${escapeHtml(unit)}</strong> will reach out at <strong>${escapeHtml(phone)}</strong> to confirm your private walkthrough at Amit Bloomfield, Ambegaon Budruk.`;
     successBox.hidden = false;
   });
 
