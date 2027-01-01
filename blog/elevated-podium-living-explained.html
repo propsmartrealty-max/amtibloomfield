@@ -147,6 +147,18 @@
         <a href="/faq">FAQ</a>
       </nav>
       <a href="/contact" class="btn btn-gold btn-header">Book Visit</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -170,7 +182,7 @@
           </div>
         </div>
         <figure class="subpage-hero-figure">
-          <img src="/images/podium-garden.jpg" alt="Inside the 2 Lakh Sq. Ft. Elevated Podium: Why Car-Free Township Design Matters" width="1344" height="756" loading="eager" fetchpriority="high" decoding="async" />
+          <img src="/images/podium-garden.webp" alt="Inside the 2 Lakh Sq. Ft. Elevated Podium: Why Car-Free Township Design Matters" width="1344" height="756" loading="eager" fetchpriority="high" decoding="async" />
         </figure>
       </div>
     </section>
@@ -280,5 +292,29 @@
     </svg>
     <span class="whatsapp-label">WhatsApp</span>
   </a>
+  <aside class="mobile-drawer" id="mobile-drawer" hidden aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <span class="mobile-brand">Bloomfield</span>
+      <button type="button" class="icon-btn" data-close-drawer aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="/" data-close-drawer><span>01</span> Overview</a>
+      <a href="/2-bhk-flats-ambegaon" data-close-drawer><span>02</span> 2 BHK Residences</a>
+      <a href="/3-bhk-flats-ambegaon" data-close-drawer><span>03</span> 3 BHK Residences</a>
+      <a href="/luxury-villas-ambegaon" data-close-drawer><span>04</span> Luxury Villas</a>
+      <a href="/floor-plans" data-close-drawer><span>05</span> Floor Plans</a>
+      <a href="/amenities" data-close-drawer><span>06</span> Amenities</a>
+      <a href="/location" data-close-drawer><span>07</span> Location</a>
+      <a href="/journal" data-close-drawer><span>08</span> Journal &amp; Articles</a>
+      <a href="/faq" data-close-drawer><span>09</span> FAQ &amp; Details</a>
+      <a href="/contact" class="btn btn-gold btn-full" data-close-drawer>Book Private Viewing</a>
+    </nav>
+    <p class="drawer-foot">Ambegaon Budruk · Pune 411046 · MahaRERA: P52100005644</p>
+  </aside>
+  <script src="/nav.js" defer></script>
 </body>
 </html>
