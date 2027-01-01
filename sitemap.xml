@@ -36,7 +36,7 @@
     <image:image>
       <image:loc>https://amitbloomfield.in/images/clubhouse-lounge.jpg</image:loc>
       <image:title>Clubhouse Lounge at Amit Bloomfield</image:title>
-      <image:caption>Residents' clubhouse and community lounge overlooking the elevated podium.</image:caption>
+      <image:caption>Residents&#x27; clubhouse and community lounge overlooking the elevated podium.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://amitbloomfield.in/images/master-bedroom.jpg</image:loc>
@@ -53,6 +53,90 @@
       <image:title>Amit Enterprises Housing Ltd. Official Logo</image:title>
       <image:caption>Official logo of Amit Enterprises Housing Ltd., building Pune since 1983.</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/2-bhk-flats-ambegaon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/3-bhk-flats-ambegaon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/luxury-villas-ambegaon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/amenities</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/location</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/floor-plans</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/faq</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/journal</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/why-buy-at-amit-bloomfield-ambegaon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/2-bhk-vs-3-bhk-amit-bloomfield</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/elevated-podium-living-explained</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/ambegaon-budruk-connectivity-and-infrastructure</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/maharera-p52100005644-homebuyer-checklist</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amitbloomfield.in/blog/singaporean-inspired-architecture-in-pune</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://amitbloomfield.in/privacy</loc>
